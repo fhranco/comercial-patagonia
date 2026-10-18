@@ -9,6 +9,12 @@ export const WOOCOMMERCE_URL = (process.env.NEXT_PUBLIC_WOOCOMMERCE_URL || "").r
 const CK = process.env.WOOCOMMERCE_CK || "";
 const CS = process.env.WOOCOMMERCE_CS || "";
 
+// Tamaño de página del catálogo completo (per_page de WooCommerce)
+const CATALOG_PAGE_SIZE = 80;
+
+// Proyección de campos requeridos por el frontend para optimizar payload de MySQL y PHP en Hostinger
+export const WOOCOMMERCE_PRODUCT_FIELDS = "id,name,slug,permalink,description,short_description,sku,price,regular_price,sale_price,on_sale,stock_status,images,categories,attributes";
+
 export interface CategoryItem {
   id: number;
   name: string;
@@ -251,7 +257,7 @@ export async function fetchWooCommerceProductBySlug(slug: string): Promise<Produ
       }
 
       const authHeader = `Basic ${Buffer.from(`${CK}:${CS}`).toString('base64')}`;
-      const url = `${WOOCOMMERCE_URL}/products?slug=${encodeURIComponent(slug)}&status=publish&per_page=1`;
+      const url = `${WOOCOMMERCE_URL}/products?slug=${encodeURIComponent(slug)}&status=publish&per_page=1&_fields=${WOOCOMMERCE_PRODUCT_FIELDS}`;
       const isVercel = process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
       const timeoutMs = 9000;
       const maxRetries = isVercel ? 2 : 3;
@@ -330,7 +336,7 @@ export async function fetchWooCommerceProductById(id: number | string): Promise<
       }
 
       const authHeader = `Basic ${Buffer.from(`${CK}:${CS}`).toString('base64')}`;
-      const url = `${WOOCOMMERCE_URL}/products/${encodeURIComponent(idStr)}`;
+      const url = `${WOOCOMMERCE_URL}/products/${encodeURIComponent(idStr)}?_fields=${WOOCOMMERCE_PRODUCT_FIELDS}`;
       const isVercel = process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
       const timeoutMs = 9000;
       const maxRetries = isVercel ? 2 : 3;
@@ -429,7 +435,7 @@ async function _fetchProductsFromAPI(): Promise<Product[] | null> {
     const maxRetries = isVercel ? 2 : 3;
 
     const fetchPage = async (page: number): Promise<Product[]> => {
-      const url = `${WOOCOMMERCE_URL}/products?per_page=80&page=${page}&status=publish`;
+      const url = `${WOOCOMMERCE_URL}/products?per_page=${CATALOG_PAGE_SIZE}&page=${page}&status=publish&_fields=${WOOCOMMERCE_PRODUCT_FIELDS}`;
       
       try {
         writeLog(`[FETCH] Page ${page} requesting: ${url}`);
@@ -478,6 +484,11 @@ async function _fetchProductsFromAPI(): Promise<Product[] | null> {
         break;
       }
       pages.push(pageData);
+      // Una página corta indica que es la última: no se solicita una página vacía adicional.
+      if (pageData.length < CATALOG_PAGE_SIZE) {
+        writeLog(`[LOOP_BREAK] Page ${i} returned ${pageData.length} < ${CATALOG_PAGE_SIZE} items; last page reached.`);
+        break;
+      }
     }
 
     // Flatten all pages into a single array
@@ -641,7 +652,7 @@ async function _fetchProductsByCategorySlugFromAPI(slug: string, limit: number):
     }
 
     const authHeader = `Basic ${Buffer.from(`${CK}:${CS}`).toString('base64')}`;
-    const endpoint = `${WOOCOMMERCE_URL}/products?category=${categoryId}&per_page=${limit}&status=publish`;
+    const endpoint = `${WOOCOMMERCE_URL}/products?category=${categoryId}&per_page=${limit}&status=publish&_fields=${WOOCOMMERCE_PRODUCT_FIELDS}`;
 
     const isVercel = process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
     const timeoutMs = 9000;
