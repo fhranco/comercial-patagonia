@@ -656,7 +656,7 @@ export default function NovemberProjectsBanner() {
                 type="button"
                 onClick={handlePrev}
                 className="nav-btn"
-                aria-label="Eje anterior"
+                aria-label="Proyecto anterior"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -664,7 +664,7 @@ export default function NovemberProjectsBanner() {
                 type="button"
                 onClick={handleNext}
                 className="nav-btn"
-                aria-label="Siguiente eje"
+                aria-label="Siguiente proyecto"
               >
                 <ChevronRight size={20} />
               </button>
@@ -685,7 +685,7 @@ export default function NovemberProjectsBanner() {
                   style={{ display: "flex", flexDirection: "column", gap: "18px" }}
                 >
                   <div className="axis-indicator-row">
-                    <span className="axis-number-tag">EJE {currentAxis.number}</span>
+                    <span className="axis-number-tag">PROYECTO {currentAxis.number}</span>
                     <span className="axis-category-name">
                       {currentAxis.icon}
                       {currentAxis.categoryName}

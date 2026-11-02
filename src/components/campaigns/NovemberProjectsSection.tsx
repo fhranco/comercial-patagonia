@@ -318,7 +318,7 @@ export default function NovemberProjectsSection({ products, onQuickView }: Novem
                 <span>Curatoría de Obra · Magallanes</span>
               </div>
               <h2 className="section-title">
-                Materiales Esenciales <span>por Eje de Proyecto.</span>
+                Materiales Esenciales <span>para tu Proyecto.</span>
               </h2>
             </div>
 
