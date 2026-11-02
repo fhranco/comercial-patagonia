@@ -25,6 +25,8 @@ import CyberBanner from "@/components/cyber/CyberBanner";
 import CyberFeaturedSection from "@/components/cyber/CyberFeaturedSection";
 import CyberProductsMarquee from "@/components/cyber/CyberProductsMarquee";
 import CyberFloatingButton from "@/components/cyber/CyberFloatingButton";
+import NovemberProjectsBanner from "../campaigns/NovemberProjectsBanner";
+import NovemberProjectsSection from "../campaigns/NovemberProjectsSection";
 import { CAMPAIGN_CONFIG } from "@/lib/constants";
 import { useCyberCampaign } from "@/lib/campaigns/useCyberCampaign";
 
@@ -97,6 +99,9 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
           onQuickView={(prod) => setSelectedQuickProduct(prod)} 
         />
 
+        {/* 🛠️ BANNER OFICIAL: NOVIEMBRE MES DE PROYECTOS Y REMODELACIONES */}
+        <NovemberProjectsBanner />
+
         {/* ⚡ MARQUESINA DE PRODUCTOS CYBER BAJO EL HERO */}
         <CyberProductsMarquee 
           products={cyberProductsAll.length > 0 ? cyberProductsAll : products} 
@@ -147,6 +152,12 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
 
         {/* 🎨 SECCIÓN DESTACADA BARNICES Y LASURES XYLAZEL */}
         <XylazelShowcase />
+
+        {/* 🏗️ SECCIÓN DESTACADA: NOVIEMBRE MES DE PROYECTOS Y REMODELACIONES (CURATORÍA DE OBRA) */}
+        <NovemberProjectsSection 
+          products={products} 
+          onQuickView={(prod) => setSelectedQuickProduct(prod)} 
+        />
 
         {/* 🔥 SECCIÓN DESTACADA CYBER MONDAY CON 8 PRODUCTOS REALES CONECTADOS A WOOCOMMERCE */}
         <CyberFeaturedSection 

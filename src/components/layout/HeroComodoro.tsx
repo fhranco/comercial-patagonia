@@ -197,8 +197,10 @@ export default function HeroSpectacular({ products = [], onQuickView }: HeroSpec
         <div className="hero-bento-cards" style={{ display: 'grid', gap: '24px' }}>
           {/* Card 1: Live Status */}
           <motion.div variants={itemVariants} className="titanium-glass" style={{ 
-            padding: '35px', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.08)',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%)'
+            padding: '35px', borderRadius: '24px', border: '1px solid rgba(14, 31, 51, 0.12)',
+            background: 'rgba(255, 255, 255, 0.88)',
+            backdropFilter: 'blur(20px)',
+            boxShadow: '0 20px 45px rgba(14, 31, 51, 0.06)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -207,32 +209,34 @@ export default function HeroSpectacular({ products = [], onQuickView }: HeroSpec
                   transition={{ duration: 2, repeat: Infinity }}
                   style={{ width: '8px', height: '8px', background: '#25D366', borderRadius: '50%', boxShadow: '0 0 10px #25D366' }} 
                 />
-                <span style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', opacity: 0.6, letterSpacing: '0.1em' }}>Stock en Tiempo Real</span>
+                <span style={{ fontSize: '11px', fontWeight: 900, textTransform: 'uppercase', color: 'var(--brand-navy)', opacity: 0.75, letterSpacing: '0.1em' }}>Stock en Tiempo Real</span>
               </div>
               <CheckCircle2 className="w-5 h-5 text-[#25D366]" />
             </div>
-            <h4 style={{ fontSize: '1.8rem', fontWeight: 900, marginBottom: '8px', color: '#FFF' }}>+2.5k Unidades</h4>
-            <span style={{ fontSize: '13px', opacity: 0.4 }}>Cemento Comodoro PCR en bodega Central Magallanes.</span>
+            <h4 style={{ fontSize: '1.8rem', fontWeight: 900, marginBottom: '8px', color: 'var(--brand-navy)' }}>+2.5k Unidades</h4>
+            <span style={{ fontSize: '13px', color: 'var(--brand-navy)', opacity: 0.8, fontWeight: 500 }}>Cemento Comodoro PCR en bodega Central Magallanes.</span>
           </motion.div>
 
           {/* Card 2: Logística Pro */}
           <motion.div variants={itemVariants} className="titanium-glass" style={{ 
-            padding: '45px 35px', borderRadius: '24px', border: '1px solid rgba(212,175,55,0.15)',
-            background: 'linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(212,175,55,0) 100%)'
+            padding: '45px 35px', borderRadius: '24px', border: '1px solid rgba(212,175,55,0.35)',
+            background: 'rgba(255, 255, 255, 0.88)',
+            backdropFilter: 'blur(20px)',
+            boxShadow: '0 20px 45px rgba(14, 31, 51, 0.06)'
           }}>
             <Truck className="w-8 h-8" style={{ marginBottom: '25px', color: '#D4AF37' }} />
-            <h4 style={{ fontSize: '1.6rem', fontWeight: 900, marginBottom: '8px', color: '#FFF' }}>Logística Express</h4>
-            <p style={{ fontSize: '13px', opacity: 0.5, lineHeight: 1.5 }}>Despacho directo a obra en Punta Arenas y alrededores en menos de 24hs con flota propia certificada.</p>
+            <h4 style={{ fontSize: '1.6rem', fontWeight: 900, marginBottom: '8px', color: 'var(--brand-navy)' }}>Logística Express</h4>
+            <p style={{ fontSize: '13px', color: 'var(--brand-navy)', opacity: 0.8, fontWeight: 500, lineHeight: 1.5 }}>Despacho directo a obra en Punta Arenas y alrededores en menos de 24hs con flota propia certificada.</p>
           </motion.div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
-            <motion.div variants={itemVariants} className="titanium-glass" style={{ padding: '25px', borderRadius: '24px', textAlign: 'center', background: 'rgba(255,255,255,0.03)' }}>
-              <span style={{ display: 'block', fontSize: '1.8rem', fontWeight: 900, color: '#FFF' }}>1978</span>
-              <span style={{ fontSize: '9px', fontWeight: 900, opacity: 0.4, textTransform: 'uppercase', letterSpacing: '0.2em' }}>Tradición Regional</span>
+            <motion.div variants={itemVariants} className="titanium-glass" style={{ padding: '25px', borderRadius: '24px', textAlign: 'center', background: 'rgba(255, 255, 255, 0.88)', border: '1px solid rgba(14, 31, 51, 0.12)', boxShadow: '0 10px 25px rgba(14, 31, 51, 0.04)' }}>
+              <span style={{ display: 'block', fontSize: '1.8rem', fontWeight: 900, color: 'var(--brand-navy)' }}>1978</span>
+              <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--brand-navy)', opacity: 0.75, textTransform: 'uppercase', letterSpacing: '0.2em' }}>Tradición Regional</span>
             </motion.div>
-            <motion.div variants={itemVariants} className="titanium-glass" style={{ padding: '25px', borderRadius: '24px', textAlign: 'center', background: 'rgba(255,255,255,0.03)' }}>
+            <motion.div variants={itemVariants} className="titanium-glass" style={{ padding: '25px', borderRadius: '24px', textAlign: 'center', background: 'rgba(255, 255, 255, 0.88)', border: '1px solid rgba(14, 31, 51, 0.12)', boxShadow: '0 10px 25px rgba(14, 31, 51, 0.04)' }}>
               <ShieldCheck className="w-6 h-6 mx-auto mb-2 text-[#D4AF37]" />
-              <span style={{ fontSize: '9px', fontWeight: 900, opacity: 0.4, textTransform: 'uppercase', letterSpacing: '0.2em' }}>Certificación IRAM</span>
+              <span style={{ fontSize: '9px', fontWeight: 900, color: 'var(--brand-navy)', opacity: 0.75, textTransform: 'uppercase', letterSpacing: '0.2em' }}>Certificación IRAM</span>
             </motion.div>
           </div>
         </div>
