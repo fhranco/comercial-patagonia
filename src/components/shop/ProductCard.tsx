@@ -20,12 +20,26 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   const { addToCart } = useCart();
   const { theme } = useTheme();
   const { isActive: isCyberCampaignActive } = useCyberCampaign();
+  const isChristmasActive = CAMPAIGN_CONFIG.activeCampaign === "christmas_2026";
   const mounted = useIsClient();
   const [viewers] = useState<number>(() => Math.floor(Math.random() * 25) + 12);
 
   return (
     <div 
-      style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        position: 'relative',
+        ...(isChristmasActive
+          ? {
+              border: '1.5px solid #D4AF37',
+              borderRadius: '16px',
+              padding: '14px',
+              backgroundColor: '#FFFFFF',
+              boxShadow: '0 8px 24px rgba(212, 175, 55, 0.14)',
+            }
+          : {}),
+      }}
       className="product-card"
     >
         <Link 
@@ -41,7 +55,9 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
           {/* 🖼️ MEDIA CONTAINER */}
           <div style={{ 
                aspectRatio: '1/1', backgroundColor: '#FFFFFF', 
-               overflow: 'hidden', position: 'relative', borderRadius: '4px'
+               overflow: 'hidden', position: 'relative',
+               borderRadius: isChristmasActive ? '10px' : '4px',
+               border: isChristmasActive ? '1px solid rgba(212, 175, 55, 0.35)' : 'none'
              }}
           >
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

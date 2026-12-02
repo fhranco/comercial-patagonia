@@ -14,5 +14,5 @@ export const BRAND_CONFIG = {
  * `@/lib/campaigns/cyber.ts` y `@/lib/campaigns/useCyberCampaign.ts`.
  */
 export const CAMPAIGN_CONFIG = {
-  activeCampaign: "none" as "zanzini_june" | "none",
+  activeCampaign: "christmas_2026" as "zanzini_june" | "christmas_2026" | "none",
 };

@@ -25,8 +25,11 @@ import CyberBanner from "@/components/cyber/CyberBanner";
 import CyberFeaturedSection from "@/components/cyber/CyberFeaturedSection";
 import CyberProductsMarquee from "@/components/cyber/CyberProductsMarquee";
 import CyberFloatingButton from "@/components/cyber/CyberFloatingButton";
-import NovemberProjectsBanner from "../campaigns/NovemberProjectsBanner";
-import NovemberProjectsSection from "../campaigns/NovemberProjectsSection";
+import ChristmasBanner from "../campaigns/ChristmasBanner";
+import ChristmasFeaturedSection from "../campaigns/ChristmasFeaturedSection";
+import ChristmasMarquee from "../campaigns/ChristmasMarquee";
+import ChristmasSnowfall from "../campaigns/ChristmasSnowfall";
+import ChristmasFairyLights from "../campaigns/ChristmasFairyLights";
 import { CAMPAIGN_CONFIG } from "@/lib/constants";
 import { useCyberCampaign } from "@/lib/campaigns/useCyberCampaign";
 
@@ -40,7 +43,8 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
   const [selectedQuickProduct, setSelectedQuickProduct] = React.useState<Product | null>(null);
   const { isVisible: isCyberVisible } = useCyberCampaign();
   const [isMarqueeDismissed, setIsMarqueeDismissed] = React.useState(false);
-  const showMarquee = !isMarqueeDismissed && (isCyberVisible || CAMPAIGN_CONFIG.activeCampaign === "zanzini_june");
+  const isChristmasActive = CAMPAIGN_CONFIG.activeCampaign === "christmas_2026";
+  const showMarquee = !isMarqueeDismissed && (isCyberVisible || CAMPAIGN_CONFIG.activeCampaign === "zanzini_june" || isChristmasActive);
 
   const { scrollYProgress } = useScroll();
   const scaleProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
@@ -58,13 +62,23 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
   return (
     <div className={styles.page} style={{ backgroundColor: '#FFFFFF', color: 'var(--brand-navy)', minHeight: '100vh', width: '100%' }}>
       
-      {/* 🚀 BARRA DE PROGRESO */}
-      <motion.div style={{ scaleX: scaleProgress, position: 'fixed', top: 0, left: 0, right: 0, height: '3px', background: isCyberVisible ? '#D90429' : 'var(--primary-gold)', zIndex: 9999, transformOrigin: '0%' }} />
+      {/* 🚀 BARRA DE PROGRESO (DORADO CHAMPAGNE SÓLIDO SIN GRADIENTES) */}
+      <motion.div style={{ scaleX: scaleProgress, position: 'fixed', top: 0, left: 0, right: 0, height: '3px', backgroundColor: isCyberVisible ? '#D90429' : isChristmasActive ? '#D4AF37' : 'var(--primary-gold)', zIndex: 9999, transformOrigin: '0%' }} />
+
+      {/* ❄️ NIEVE FÍSICA REAL CON COPOS NAVIDEÑOS (react-snowfall) */}
+      {isChristmasActive && <ChristmasSnowfall />}
 
       {showMarquee && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 10000 }}>
           {isCyberVisible ? (
             <CyberMarquee onClose={() => setIsMarqueeDismissed(true)} />
+          ) : isChristmasActive ? (
+            <>
+              <ChristmasMarquee onClose={() => setIsMarqueeDismissed(true)} />
+              <div style={{ marginTop: '-2px', pointerEvents: 'none' }}>
+                <ChristmasFairyLights bulbCount={30} />
+              </div>
+            </>
           ) : (
             <JuneMarquee onClose={() => setIsMarqueeDismissed(true)} />
           )}
@@ -99,8 +113,8 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
           onQuickView={(prod) => setSelectedQuickProduct(prod)} 
         />
 
-        {/* 🛠️ BANNER OFICIAL: NOVIEMBRE MES DE PROYECTOS Y REMODELACIONES */}
-        <NovemberProjectsBanner />
+        {/* 🎄 BANNER OFICIAL: NAVIDAD AUSTRAL 2026 */}
+        {isChristmasActive && <ChristmasBanner />}
 
         {/* ⚡ MARQUESINA DE PRODUCTOS CYBER BAJO EL HERO */}
         <CyberProductsMarquee 
@@ -153,11 +167,13 @@ export default function HomeClient({ products, cyberProducts = [] }: HomeClientP
         {/* 🎨 SECCIÓN DESTACADA BARNICES Y LASURES XYLAZEL */}
         <XylazelShowcase />
 
-        {/* 🏗️ SECCIÓN DESTACADA: NOVIEMBRE MES DE PROYECTOS Y REMODELACIONES (CURATORÍA DE OBRA) */}
-        <NovemberProjectsSection 
-          products={products} 
-          onQuickView={(prod) => setSelectedQuickProduct(prod)} 
-        />
+        {/* 🎁 SECCIÓN DESTACADA: ESPECIAL NAVIDAD AUSTRAL */}
+        {isChristmasActive && (
+          <ChristmasFeaturedSection 
+            products={products} 
+            onQuickView={(prod) => setSelectedQuickProduct(prod)} 
+          />
+        )}
 
         {/* 🔥 SECCIÓN DESTACADA CYBER MONDAY CON 8 PRODUCTOS REALES CONECTADOS A WOOCOMMERCE */}
         <CyberFeaturedSection 
